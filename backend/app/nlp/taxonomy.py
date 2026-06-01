@@ -1,0 +1,38 @@
+TOPICS = [
+    "Seguridad",
+    "Inflacion / precios",
+    "Educacion",
+    "Obra publica",
+    "Transporte",
+    "Salud",
+    "Servicios publicos",
+    "Basura / recoleccion",
+    "Transito",
+    "Politica municipal",
+    "Empleo",
+    "Vivienda",
+    "Comercio",
+    "Ambiente",
+    "Cortes de luz",
+    "Agua / cloacas",
+    "Eventos / cultura",
+    "Otros",
+]
+
+MERLO_LOCALITIES = [
+    "Merlo",
+    "Merlo Centro",
+    "San Antonio de Padua",
+    "Padua",
+    "Libertad",
+    "Parque San Martin",
+    "Mariano Acosta",
+    "Pontevedra",
+    "Barrio Rivadavia",
+    "Matera",
+    "Agustin Ferrari",
+    "Reconquista",
+    "Pompeya",
+    "Lago del Bosque",
+]
+
