@@ -113,6 +113,23 @@ La encuesta opt-in queda preparada para edad/genero/localidad declarados por con
 - `POST /api/admin/import/csv?region_id=1`
 - `POST /api/admin/run-pipeline`
 
+## Dashboard PBA
+
+El frontend incluye el dashboard territorial de Provincia de Buenos Aires dentro de la ruta principal:
+
+- `http://localhost:3000`
+
+La app es all-in-one: desde esa misma URL se alterna entre `Mapa PBA` y `Escucha Merlo` sin navegar a otra ruta.
+
+Usa polígonos vectoriales reales normalizados en:
+
+- `frontend/public/data/geo/pba_partidos.geojson`
+- `frontend/public/data/geo/pba_secciones_electorales.geojson`
+
+Los datos mock de noticias/opiniones están en `frontend/data/pbaSentimentMock.ts`.
+La lógica pura de agregación y color está en `frontend/lib/pba`.
+Para detalles de formato, thresholds y conexión futura a API real ver `frontend/docs/pba-dashboard.md`.
+
 ## CSV temporal
 
 Columnas requeridas:

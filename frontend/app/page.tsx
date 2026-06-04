@@ -1,6 +1,5 @@
-import { Dashboard } from "@/components/Dashboard";
+import { AllInOneDashboard } from "@/components/AllInOneDashboard";
 
 export default function Home() {
-  return <Dashboard />;
+  return <AllInOneDashboard />;
 }
-

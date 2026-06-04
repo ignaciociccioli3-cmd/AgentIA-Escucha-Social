@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Agentia Merlo",
-  description: "Regional social listening dashboard",
+  title: "Agentia",
+  description: "Social listening and territorial public image dashboard",
   icons: {
     icon: "/icon.svg",
   },
