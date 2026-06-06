@@ -815,6 +815,159 @@ a {
   margin-bottom: 12px;
 }
 
+/* Top row: title + mode toggle */
+.pbaMapToolbarTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Mode toggle pill (Secciones / Municipios) */
+.pbaMapModeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid #d9dee2;
+  border-radius: 8px;
+  background: #f5f7f6;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.pbaMapModeToggle button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #52615c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms, color 140ms;
+}
+
+.pbaMapModeToggle button.isActive {
+  background: #ffffff;
+  color: #1a2e22;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.pbaMapModeToggle button:hover:not(.isActive) {
+  background: #e8edea;
+}
+
+/* Search bar row */
+.pbaMapSearchRow {
+  width: 100%;
+  position: relative;
+}
+
+.pbaMapSearchInput {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  border: 1px solid #d9dee2;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 10px;
+  color: #65736f;
+  transition: border-color 150ms;
+}
+
+.pbaMapSearchInput:focus-within {
+  border-color: #2e7d52;
+  box-shadow: 0 0 0 2px rgba(46,125,82,0.14);
+}
+
+.pbaMapSearchInput input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #1a2e22;
+  min-width: 0;
+}
+
+.pbaMapSearchInput input::placeholder { color: #9aaaa4; }
+
+.pbaMapSearchInput button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #e8edea;
+  color: #52615c;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pbaMapSearchInput button:hover { background: #dfe8e2; }
+
+/* Autocomplete dropdown */
+.pbaMapSearchDropdown {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #d9dee2;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  max-height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+
+.pbaMapSearchDropdown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.pbaMapSearchDropdown li:hover,
+.pbaMapSearchDropdown li.isSelected {
+  background: #eef3f0;
+}
+
+.pbaMapSearchItemName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2e22;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pbaMapSearchItemType {
+  font-size: 10px;
+  font-weight: 700;
+  color: #65736f;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  background: #f0f5f2;
+  border: 1px solid #d4ddd8;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
 .pbaMapToolbar > div:first-child {
   width: 100%;
 }
@@ -1381,19 +1534,7 @@ a {
   }
 }
 
-@media (min-width: 1440px) {
-  .pbaMapToolbar {
-    display: grid;
-    grid-template-columns: minmax(280px, max-content) minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-  }
-
-  .pbaMapToolbar > div:first-child {
-    width: auto;
-    min-width: 280px;
-  }
-}
+/* pbaMapToolbar layout handled by PbaMap.tsx flex column — no override needed */
 
 @media (max-width: 760px) {
   .allInOneBar {

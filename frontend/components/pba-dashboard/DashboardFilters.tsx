@@ -26,13 +26,13 @@ type Props = {
 };
 
 export function DashboardFilters({
-  mode,
+  mode: _mode,
   category,
   sentiment,
   fromDate,
   toDate,
   search,
-  onModeChange,
+  onModeChange: _onModeChange,
   onCategoryChange,
   onSentimentChange,
   onFromDateChange,
@@ -42,19 +42,6 @@ export function DashboardFilters({
 }: Props) {
   return (
     <section className="pbaFilters" aria-label="Filtros del dashboard territorial">
-      <div className="pbaModeToggle" role="group" aria-label="Modo territorial">
-        {(["municipality", "electoralSection"] as TerritorialMode[]).map((option) => (
-          <button
-            key={option}
-            type="button"
-            className={option === mode ? "isActive" : ""}
-            onClick={() => onModeChange(option)}
-          >
-            {TERRITORIAL_MODE_LABELS[option]}
-          </button>
-        ))}
-      </div>
-
       <div className="pbaField">
         <label htmlFor="pba-category">Rubro</label>
         <select

@@ -36,7 +36,7 @@ type Props = {
 };
 
 export function PbaSentimentDashboard({ onOpenGranularDetail }: Props) {
-  const [mode, setMode] = useState<TerritorialMode>("municipality");
+  const [mode, setMode] = useState<TerritorialMode>("electoralSection");
   const [category, setCategory] = useState<Category | "all">("all");
   const [sentiment, setSentiment] = useState<Sentiment | "all">("all");
   const [fromDate, setFromDate] = useState("2026-05-01");
@@ -132,7 +132,7 @@ export function PbaSentimentDashboard({ onOpenGranularDetail }: Props) {
         fetchGeoJson("/data/geo/pba_secciones_electorales.geojson"),
         getPbaSentimentData(),
       ]);
-      setPartidoFeatures(partidos.features);
+      setPartidoFeatures(partidos.features.filter((f) => !f.properties.id.startsWith("islas-")));
       setSectionFeatures(secciones.features);
       setItems(sentimentItems);
     } catch (err) {
@@ -244,11 +244,16 @@ export function PbaSentimentDashboard({ onOpenGranularDetail }: Props) {
       <section className="pbaMainGrid">
         <div className="pbaMapCard">
           <PbaMap
-            features={activeFeatures}
+            municipioFeatures={partidoFeatures}
+            sectionFeatures={sectionFeatures}
             mode={mode}
+            onModeChange={(value) => {
+              setMode(value);
+              setSelectedRegionId(null);
+              setSelectedRegionName(null);
+            }}
             metricsByRegion={metricsByRegion}
             selectedRegionId={selectedRegionId}
-            search={search}
             onSelectRegion={selectRegion}
           />
         </div>
